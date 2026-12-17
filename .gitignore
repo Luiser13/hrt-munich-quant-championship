@@ -3,10 +3,14 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/RESEARCH.md
 !/AGENTS.md
 !/CONTRIBUTING.md
 !/backtest.py
 !/run.py
+!/scoring.py
+!/research.py
+!/signals.py
 !/test_*.py
 !/.github/
 !/.github/pull_request_template.md
