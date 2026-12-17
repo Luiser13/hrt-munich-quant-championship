@@ -15,7 +15,7 @@ python run.py 1
 python -m unittest discover -v
 ```
 
-These commands run offline after cloning. The first replay creates `day-01/private/`. The starter bot makes zero trades.
+These commands run offline after cloning. The first replay creates `days/day-01/private/`. The starter bot makes zero trades.
 
 If you have no write access, use **Fork** on GitHub and clone your fork instead. Add the team repo once with `git remote add upstream https://github.com/Luiser13/hrt-munich-quant-championship.git`. In step 2, pull from `upstream` and keep pushing to `origin`.
 
@@ -34,7 +34,7 @@ Use a short branch name such as `fix/news-timing` or `test/day-02-warmup`. For a
 
 ## 3. Make and test the change
 
-For the example branch, edit `day-01/bot.py`. Add synthetic tests in a root file such as `test_day_01.py`. Replace the day number in the replay command when working on another bot.
+For the example branch, edit `days/day-01/bot.py`. Add synthetic tests in a file such as `tests/test_day_01.py`. Replace the day number in the replay command when working on another bot.
 
 ```sh
 python run.py 1
@@ -50,13 +50,13 @@ Check that all inputs were available at the time of each decision. Never start a
 Stage only the files for this change. Staging selects exactly what the next snapshot includes. Review it before committing.
 
 ```sh
-git add day-01/bot.py
+git add days/day-01/bot.py
 git diff --cached --stat
 git diff --cached
 git commit -m "feat(day-01): add a momentum signal"
 ```
 
-If you wrote a test, stage it too before committing. To unstage a file while keeping your edits, use `git restore --staged path/to/file`. New files are ignored by default except the paths listed in [the ignore rules](.gitignore). If a file is missing, use `git check-ignore -v path/to/file`. Review any new public path with a teammate. Never force-add a private file.
+If you wrote a test, stage it too before committing. To unstage a file while keeping your edits, use `git restore --staged path/to/file`. New files are ignored by default except the paths listed in [the ignore rules](../.gitignore). If a file is missing, use `git check-ignore -v path/to/file`. Review any new public path with a teammate. Never force-add a private file.
 
 ### Commit types
 
@@ -90,6 +90,6 @@ If Git rejects a push, check your branch and access. Avoid force-pushing over a 
 
 Start with a small task. A prompt you can reuse follows.
 
-> Read AGENTS.md and CONTRIBUTING.md. Work on day-01/bot.py and test_day_01.py only. Implement a momentum rule that stays flat until enough closes exist. Use synthetic data, run the tests and explain the diff. Leave staging, commits and pushes to me.
+> Read AGENTS.md and CONTRIBUTING.md. Work on days/day-01/bot.py and tests/test_day_01.py only. Implement a momentum rule that stays flat until enough closes exist. Use synthetic data, run the tests and explain the diff. Leave staging, commits and pushes to me.
 
 Review every changed line. Ask the assistant to explain timing, edge cases and failed tests. Check `git diff --cached` yourself before publishing. A passing test alone cannot establish that a strategy works on unseen data.

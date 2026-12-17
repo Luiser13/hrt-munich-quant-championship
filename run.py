@@ -18,7 +18,7 @@ DAYS = range(1, 18)
 def day_folder(day: int) -> Path:
     if day not in DAYS:
         raise ValueError("Day must be between 1 and 17")
-    return ROOT / f"day-{day:02d}"
+    return ROOT / "days" / f"day-{day:02d}"
 
 
 def load_bot(day: int, *, local: bool = False):

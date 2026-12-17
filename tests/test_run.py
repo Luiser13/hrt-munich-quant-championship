@@ -38,7 +38,7 @@ class DailyBotTests(unittest.TestCase):
 class RunnerTests(unittest.TestCase):
     def test_explicit_private_replay_with_csv_and_news(self):
         with TemporaryDirectory() as folder, patch("run.ROOT", Path(folder)):
-            private = day_folder(1) / "private"
+            private = Path(folder) / "days" / "day-01" / "private"
             private.mkdir(parents=True)
             (private / "prices_hourly.csv").write_text(
                 "bar,close\n" + "".join(f"2001-01-02 {hour:02}:00,100\n" for hour in range(8, 14)),
