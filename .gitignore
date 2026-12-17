@@ -3,24 +3,28 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
-!/RESEARCH.md
 !/AGENTS.md
-!/CONTRIBUTING.md
+!/docs/
+!/docs/CONTRIBUTING.md
+!/docs/PRACTICE.md
+!/docs/RESEARCH.md
 !/backtest.py
 !/run.py
 !/scoring.py
 !/research.py
 !/signals.py
-!/test_*.py
+!/tests/
+!/tests/__init__.py
+!/tests/test_*.py
 !/.github/
 !/.github/pull_request_template.md
 !/.github/workflows/
 !/.github/workflows/tests.yml
-!/day-[0-9][0-9]/
-!/day-[0-9][0-9]/bot.py
-!/day-00/README.md
-!/day-00/charts.py
-!/day-00/template.html
+!/days/
+!/days/day-[0-9][0-9]/
+!/days/day-[0-9][0-9]/bot.py
+!/days/day-00/charts.py
+!/days/day-00/template.html
 
 # Never put team data in tracked source. Keep all downloads in private/.
 private/

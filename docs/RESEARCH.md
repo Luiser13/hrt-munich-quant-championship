@@ -14,7 +14,7 @@ The first command searches a fictional series with a deliberate 11:00 effect. Th
 
 ## Research a day
 
-When history is available locally, use the matching `day-NN/private/` folder. Choose the validation settings before viewing results.
+When history is available locally, use the matching `days/day-NN/private/` folder. Choose the validation settings before viewing results. If the bar start column is named `timestamp`, add `--bar-column timestamp` to both commands.
 
 ```sh
 python research.py 1 --history --news --exposures 0.5 1 --top 5
@@ -80,6 +80,6 @@ account = evaluate_equity([100, 101, 101, 100, 102], completed_trades=2)
 print(account.points(field))
 ```
 
-Use `python scoring.py day-01/private/scores.csv` for the best 11 of 14 and the sum of those days' returns for tied totals. Use one row per played day, with header `day,points,return` and decimal returns, for example `1,70.30,0.015` for a 1.5% return. Missed days contribute zero.
+Use `python scoring.py days/day-01/private/scores.csv` for the best 11 of 14 and the sum of those days' returns for tied totals. Use one row per played day, with header `day,points,return` and decimal returns, for example `1,70.30,0.015` for a 1.5% return. Missed days contribute zero.
 
 The guide leaves some edge cases unspecified. This implementation rounds half-cent ties up, keeps the earlier day on equal points at the cutoff and reports undefined Sharpe for constant returns. A trading rule with undefined points in a selection session is excluded. No benchmark is inferred from missing Sharpe values.

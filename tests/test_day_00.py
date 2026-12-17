@@ -5,7 +5,8 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-load_data = runpy.run_path(str(Path(__file__).parent / "day-00" / "charts.py"))["load_data"]
+CHARTS = Path(__file__).resolve().parents[1] / "days" / "day-00" / "charts.py"
+load_data = runpy.run_path(str(CHARTS))["load_data"]
 
 
 class ChartTests(unittest.TestCase):
