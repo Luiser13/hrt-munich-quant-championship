@@ -1,0 +1,3 @@
+# Only needed for the organizer's live SDK. Offline scripts use the standard library.
+httpx
+websockets>=13

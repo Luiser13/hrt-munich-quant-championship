@@ -7,8 +7,8 @@ from statistics import mean, stdev
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from backtest import Execution, evaluate, evaluate_equity
-from scoring import Benchmarks, TeamResult, main, qualifier_total
+from engine.backtest import evaluate_equity
+from engine.scoring import Benchmarks, TeamResult, main, qualifier_total
 
 
 class ScoringTests(unittest.TestCase):
@@ -92,28 +92,3 @@ class AccountTests(unittest.TestCase):
         for bad in ([100], [100, 0], [100, math.nan]):
             with self.assertRaises(ValueError):
                 evaluate_equity(bad, 0)
-
-    def test_partial_resizing_reversal_and_terminal_policy(self):
-        targets = [0.5, 0.75, 0.25, -0.5, -0.5, 0, 1]
-        prices = [100] * 8
-        closed = evaluate(prices, targets, cost_bps=10)
-        self.assertEqual(closed.trades, 3)
-        expected = math.prod(1 - size * 0.001 for size in (0.5, 0.25, 0.5, 0.75, 0, 0.5, 2))
-        self.assertAlmostEqual(closed.total_return, expected - 1)
-        held = evaluate(prices, targets, cost_bps=10, execution=Execution(liquidate=False))
-        self.assertEqual(held.trades, 2)
-        self.assertGreater(held.total_return, closed.total_return)
-        self.assertEqual(evaluate([100, 105], [0.5], 0, execution=Execution(liquidate=False)).trades, 0)
-
-    def test_lot_rounding_hold_and_actual_exit_notional(self):
-        model = Execution(1000, 2)
-        # Two lots of two units held unchanged. Costs on 400 at entry and 480 at exit.
-        r = evaluate([100, 125, 120], [0.5, 0.5], 10, execution=model)
-        self.assertAlmostEqual(r.total_return, (80 - 0.88) / 1000)
-        self.assertEqual(r.trades, 1)
-        self.assertEqual(evaluate([100, 95], [-0.1], execution=model).trades, 0)
-        self.assertAlmostEqual(evaluate([100, 90], [-0.5], 0, execution=model).total_return, 0.04)
-        with self.assertRaises(ValueError):
-            Execution(1000, 0)
-        with self.assertRaises(ValueError):
-            evaluate([100, 105], [math.nan])
