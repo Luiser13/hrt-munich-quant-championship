@@ -1,18 +1,26 @@
-# Keep all new paths local except the reviewed source and documentation below.
+# Public source allowlist. Inspect new exceptions before staging.
 *
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/AGENTS.md
+!/requirements.txt
 !/docs/
 !/docs/CONTRIBUTING.md
 !/docs/PRACTICE.md
 !/docs/RESEARCH.md
-!/backtest.py
-!/run.py
-!/scoring.py
-!/research.py
-!/signals.py
+!/docs/SESSION.md
+!/docs/workflow.excalidraw
+!/docs/workflow.png
+!/engine/
+!/engine/*.py
+!/engine/template.html
+!/scripts/
+!/scripts/*.py
+!/templates/
+!/templates/bot.py
+!/templates/day.md
+!/templates/recap.md
 !/tests/
 !/tests/__init__.py
 !/tests/test_*.py
@@ -21,13 +29,17 @@
 !/.github/workflows/
 !/.github/workflows/tests.yml
 !/days/
-!/days/day-[0-9][0-9]/
+!/days/day-0[0-9]/
+!/days/day-1[0-4]/
+!/days/day-[0-9][0-9]/README.md
 !/days/day-[0-9][0-9]/bot.py
-!/days/day-00/charts.py
-!/days/day-00/template.html
+!/days/day-[0-9][0-9]/recap.md
 
-# Never put team data in tracked source. Keep all downloads in private/.
+# Extra guardrails for local downloads and generated output.
+/local/
 private/
+data/
+charts/
 .env*
 *.zip
 *.csv

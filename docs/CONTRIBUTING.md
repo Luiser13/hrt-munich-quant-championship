@@ -1,89 +1,49 @@
 # Contributing
 
-**Every change starts on a branch and goes through a pull request (PR).** This includes documentation, tests and changes made with AI. Never push directly to `main`.
+Every change goes through a branch and a reviewed PR to `main`. This includes docs, tests, recaps and AI edits. Never push directly to `main`.
 
-Push your branch after the first useful commit so GitHub can compare it with `main`. Open a draft PR straight away. Each new push to that branch updates the same PR, so teammates can comment while you work.
+## Start
 
-## First setup
-
-Install Git and Python 3.11 or newer. If you have the repository already, open a terminal at its root and skip the clone.
-
-```sh
-git clone https://github.com/Luiser13/hrt-munich-quant-championship.git
-cd hrt-munich-quant-championship
-```
-
-If you lack write access, fork the repository and clone your fork instead. Add the team repository once with `git remote add upstream https://github.com/Luiser13/hrt-munich-quant-championship.git`. Pull from `upstream` in step 1 and push your branch to `origin`.
-
-If you used the old layout, Git leaves ignored data at the old location. Copy each local `day-NN/private/` folder into the matching `days/day-NN/` directory. Compare existing files before copying. Keep the originals until you have checked the new paths.
-
-## 1. Branch before you edit
-
-Agree on the day and the files you plan to change. Run `git status`. If it shows unfinished work, save that work on its own branch before starting another task.
+Install [Git and Python](PRACTICE.md). From a clean checkout before the countdown, everyone runs
 
 ```sh
 git switch main
 git pull --ff-only origin main
-git switch -c feat/day-01-momentum
+git rev-parse --short HEAD
 ```
 
-Use a short name for one task, such as `fix/news-timing` or `docs/replay`. To resume an existing PR, switch to its branch with `git switch feat/day-01-momentum`.
+Read the last line to each other. It should match. If you have unfinished edits, save them on their own branch first.
 
-## 2. Make a small commit
-
-For this example, edit `days/day-01/bot.py` and add a synthetic test in `tests/test_day_01.py`. Run commands from the repository root.
+For a bot, replace `01` and `javi` with your day and name.
 
 ```sh
-python -m unittest discover -v
-python run.py 1
+python scripts/start_bot.py --day 01 --user javi
+```
+
+This creates `day-01/javi` and `days/day-01/bot.py`. The other names are `luis` and `tommaso`. For an existing submission use `git switch day-01/javi`. Work on one idea per person.
+
+**Prompt for an agent**
+
+> Read AGENTS.md. Edit only days/day-01/bot.py. My idea is [entry, exit, when to stay flat]. Use only the research data and the shared State. Show a hand-worked example and run the synthetic interface check. Leave backtesting, commits and PRs to us.
+
+## Submit
+
+```sh
+python scripts/check_bot.py --day 01
 git status --short
-git diff
-git add days/day-01/bot.py tests/test_day_01.py
+git add days/day-01/bot.py
 git diff --cached
-git commit -m "feat(day-01): follow the last price move"
+git commit -m "Day 01 — Javi — follow the last move"
+git push -u origin day-01/javi
 ```
 
-Replace the example paths and day number with yours. A commit saves the staged changes locally. To unstage a file and keep its edits, run `git restore --staged path/to/file`.
+1. On GitHub choose **Compare & pull request**. Base `main`, compare `day-01/javi`. Open a draft when you have a first version.
+2. Describe the hypothesis, entry and exit. Give a made-up example. Ask a teammate to review the code.
+3. For revisions repeat the check, add and commit, then `git push`. The existing PR updates. Mark it ready when complete.
+4. Luis compares the exact commits. Check the winning PR still has that commit before merging. Squash only after approval and passing **Offline tests**. Close the other PRs without merging.
 
-This repository is public. Review every staged line, including AI edits. Use synthetic data in tests, screenshots and review comments. Keep downloads, reports, team research and market paths in `days/day-NN/private/`. Keep keys and sign-in links out of Git and chat. If you expose a key, alert the team privately and revoke it.
+## Shared changes
 
-The [ignore rules](../.gitignore) exclude new paths by default. Check unexpected omissions with `git check-ignore -v path/to/file`. Add a narrow exception for a new public source file when needed. Never force-add ignored files.
+For engine, test or documentation changes, branch from current `main` using a descriptive name such as `fix/news-timing`. For recap, `python scripts/recap.py --day 01` creates `recap/day-01` and a blank recap. Stage the specific files, run `python -m unittest discover` and follow the same PR process.
 
-## 3. Push the branch and open a draft PR
-
-```sh
-git push -u origin feat/day-01-momentum
-```
-
-1. On GitHub, choose **Compare & pull request**. Set the base to `Luiser13/hrt-munich-quant-championship:main` and compare your branch.
-2. Describe the behavior you changed, how to reproduce it offline and what you want reviewed. Choose **Create draft pull request** while work is in progress.
-3. Invite a teammate to look at **Files changed**. They can comment on individual lines. To respond, edit locally, stage the relevant files, commit and run `git push` on the same branch. Keep the discussion in one PR.
-
-## 4. Review and merge
-
-Mark the PR **Ready for review** when the change is complete. Request a teammate's review. The reviewer should check the latest diff, repeat the relevant test and flag timing errors or private data. If a change affects trading, check costs and the first bar on which the bot may act.
-
-Resolve review comments. After substantive edits, ask the reviewer to check the latest commit. Merge only after a teammate approves and the **Offline tests** check passes. Use **Squash and merge**. If Git rejects a push, inspect the remote changes with your teammate. Never force-push.
-
-After the merge, switch back to `main` and pull with `git pull --ff-only origin main` before branching again.
-
-## Commit and PR titles
-
-Use `type(scope): short action`. Give the change one purpose and name the affected day or component.
-
-| Type | Example |
-| --- | --- |
-| `feat` | `feat(day-01): follow the last price move` |
-| `fix` | `fix(replay): align news with its first tradable bar` |
-| `refactor` | `refactor(replay): extract the price reader` |
-| `test` | `test(day-02): cover flat prices` |
-| `docs` | `docs(research): explain the news columns` |
-| `perf` | `perf(replay): index headlines by bar` |
-| `ci` | `ci(tests): run the daily smoke test` |
-| `chore` | `chore(git): ignore local profiler output` |
-
-## Working with an agent
-
-Start on the task branch. Give the agent a specific check and tell it what it may publish. Adapt this example to your task.
-
-> Follow [AGENTS.md](../AGENTS.md). On this branch, change only `days/day-01/bot.py` and `tests/test_day_01.py`. Stay flat until two closes are available, then follow the last move. Test rising, falling and equal closes. Show the diff and results. Leave the commit and PR to me.
+The repo is public. Review every staged line. Keep competition files, detailed performance and credentials out of Git, logs and PRs. Never force-add ignored files or force-push. If a key leaks, revoke it and tell the team privately.

@@ -1,25 +1,33 @@
 # Munich Quant Championship 2026/27
 
-Independent team workspace for the [muniQuant championship at TUM](https://muniquant.org/), sponsored by Hudson River Trading. Each day has its own Python bot. All bots share an offline simulator so we can compare strategies under the same assumptions.
+Team workspace for the [muniQuant championship at TUM](https://muniquant.org/), sponsored by Hudson River Trading. Luis, Javi and Tommy build one bot each. Luis compares the three submissions and validates them in rank order. Only the first bot that passes can go live.
+
+**[Session checklist](docs/SESSION.md)** · [Workflow diagram](docs/workflow.png) · [Editable Excalidraw](docs/workflow.excalidraw) · [Contribution guide](docs/CONTRIBUTING.md)
+
+## Open your day
+
+[Practice](days/day-00/README.md) · [01](days/day-01/README.md) · [02](days/day-02/README.md) · [03](days/day-03/README.md) · [04](days/day-04/README.md) · [05](days/day-05/README.md) · [06](days/day-06/README.md) · [07](days/day-07/README.md) · [08](days/day-08/README.md) · [09](days/day-09/README.md) · [10](days/day-10/README.md) · [11](days/day-11/README.md) · [12](days/day-12/README.md) · [13](days/day-13/README.md) · [14](days/day-14/README.md)
+
+Extract the team ZIP inside the day's folder. Open `charts/research.html` for the charts and links to all three research CSVs.
 
 ## Architecture
 
 ```text
-hrt-munich-quant-championship/
-├── days/
-│   ├── day-00/          Practice charts
-│   └── day-01/ … day-17/  Daily bots, with days 15 to 17 in reserve
-│       ├── bot.py       Daily strategy
-│       └── private/     Local data and experiments, ignored by Git
-├── docs/                Team and research guides
-├── tests/               Offline tests with synthetic data
-├── run.py               Aligns news with prices and replays the selected bot
-├── research.py          Tests rule candidates in chronological sessions
-├── signals.py           Defines price, calendar and news rules
-├── backtest.py          Simulates positions and measures account performance
-└── scoring.py           Scores a challenge and totals the best 11 days
+days/day-XX/     Practice (00) and 14 competition days (01–14, December 17–30)
+  README.md      Start here. Includes commands for this day
+  bot.py         One submitted strategy per branch, only the winner on main
+  recap.md       Short public notes after close
+  data/          Research CSVs for the first 70% · local
+  charts/        Interactive price and news charts · local
+  private/       Luis’s original history and research.zip · local
+    backtest/    Next 20% of prices and news
+    validation/  Final 10% of prices and news
+    selection/   Comparison, frozen ranking and final decision
+engine/          Data checks, charts, simulator, selection, scoring and live adapter
+scripts/         Commands for each phase
+templates/       Day guide, starter bot and recap
+docs/            Countdown, workflow and guides
+tests/           Synthetic data, temporary Git branches and simulated ticks
 ```
 
-At each hourly close, [run.py](run.py) passes the price history and newly tradable headlines to the bot’s `target(closes, news)` function. The bot chooses exposure from `-1` (fully short) through `0` (flat) to `1` (fully long) for the next bar. [backtest.py](backtest.py) evaluates those positions after trading costs.
-
-Run `python research.py 1` for a synthetic demonstration. See [practice charts](docs/PRACTICE.md), [research and scoring](docs/RESEARCH.md) and [contributing](docs/CONTRIBUTING.md).
+Run `python scripts/rehearse.py` from the repo root with Python 3.11+ and Git. It uses fictional prices and a temporary repository. See [practice](docs/PRACTICE.md) and [the bot contract](docs/RESEARCH.md).
